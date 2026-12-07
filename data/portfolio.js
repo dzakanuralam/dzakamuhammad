@@ -122,7 +122,7 @@ window.PORTFOLIO_DATA = {
         "A business management platform designed to help Indonesian MSMEs digitize their operations through business management tools, financial tracking, inventory management, digital storefronts, and AI-assisted business support.",
       imageSlot: {
         id: "exp-dboost-img",
-        src: "",
+        src: "public/images/experience/dboost-dashboard.png",
         label: "[UPLOAD D-BOOST PRODUCT SCREENSHOT]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
@@ -140,7 +140,7 @@ window.PORTFOLIO_DATA = {
         "An AI-powered health and medicine information platform focused on making health-related information more accessible through digital technology.",
       imageSlot: {
         id: "exp-pharmasis-img",
-        src: "",
+        src: "public/images/experience/pharmasis-project.jpg",
         label: "[UPLOAD PHARMASIS PROJECT PHOTO]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
@@ -158,7 +158,7 @@ window.PORTFOLIO_DATA = {
         "An Islamic travel agency focused on meaningful travel experiences and international destinations.",
       imageSlot: {
         id: "exp-maqna-img",
-        src: "",
+        src: "public/images/experience/maqna-campaign.jpg",
         label: "[UPLOAD MAQNA.ID BRAND / CAMPAIGN PHOTO]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
@@ -219,7 +219,7 @@ window.PORTFOLIO_DATA = {
       imageSlots: [
         {
           id: "proj-dboost-cover",
-          src: "",
+          src: "public/images/projects/dboost-cover.jpg",
           label: "[UPLOAD PROJECT COVER IMAGE]",
           format: "16:9 Landscape",
           resolution: "1600 × 900 px",
@@ -228,12 +228,21 @@ window.PORTFOLIO_DATA = {
         },
         {
           id: "proj-dboost-screen",
-          src: "",
+          src: "public/images/projects/dboost-screenshot.png",
           label: "[UPLOAD PRODUCT SCREENSHOT]",
           format: "16:9 Landscape",
           resolution: "1600 × 900 px",
           filename: "public/images/projects/dboost-screenshot.png",
-          purpose: "Actual D-BOOST interface or prototype view."
+          purpose: "Deby AI Assistant mobile interface."
+        },
+        {
+          id: "proj-dboost-mobile",
+          src: "public/images/projects/dboost-mobile.jpg",
+          label: "[UPLOAD MOBILE APP VIEW]",
+          format: "16:9 Landscape",
+          resolution: "1600 × 900 px",
+          filename: "public/images/projects/dboost-mobile.jpg",
+          purpose: "D-BOOST pocket business consultant mobile overview."
         }
       ]
     },
@@ -256,21 +265,12 @@ window.PORTFOLIO_DATA = {
       imageSlots: [
         {
           id: "proj-pharmasis-cover",
-          src: "",
+          src: "public/images/projects/pharmasis-cover.jpg",
           label: "[UPLOAD PROJECT COVER IMAGE]",
           format: "16:9 Landscape",
           resolution: "1600 × 900 px",
           filename: "public/images/projects/pharmasis-cover.jpg",
-          purpose: "Visual cover for Pharmasis health-tech initiative."
-        },
-        {
-          id: "proj-pharmasis-team",
-          src: "",
-          label: "[UPLOAD TEAM PHOTO]",
-          format: "16:9 Landscape",
-          resolution: "1600 × 900 px",
-          filename: "public/images/projects/pharmasis-team.jpg",
-          purpose: "Pharmasis founding team or pitch session photo."
+          purpose: "Pharmasis MediCore AI screening interface."
         }
       ]
     },
@@ -293,7 +293,7 @@ window.PORTFOLIO_DATA = {
       imageSlots: [
         {
           id: "proj-matajalan-pres",
-          src: "",
+          src: "public/images/projects/mata-jalan-presentation.jpg",
           label: "[UPLOAD PROJECT PRESENTATION PHOTO]",
           format: "16:9 Landscape",
           resolution: "1600 × 900 px",
@@ -396,12 +396,12 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "spk-radio-photo",
-        src: "",
+        src: "public/images/speaking/dzaka-radio-podcast.jpg",
         label: "[UPLOAD RADIO OR PODCAST APPEARANCE]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
         filename: "public/images/speaking/dzaka-radio-podcast.jpg",
-        purpose: "Fourty Five Radio UPNVJ or podcast studio appearance."
+        purpose: "On-mic hosting & live broadcast engagement."
       },
       {
         id: "spk-audience-photo",
@@ -611,7 +611,7 @@ window.PORTFOLIO_DATA = {
         format: "3:4 Vertical",
         resolution: "1000 × 1333 px",
         filename: "public/images/talent/talent-08.jpg",
-        purpose: "Cultural stage & commercial presence."
+        purpose: "Seated studio editorial lookbook."
       }
     ]
   },
