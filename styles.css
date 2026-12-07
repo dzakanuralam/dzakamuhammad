@@ -712,14 +712,21 @@ code {
 .media-slot.ratio-1-1 { aspect-ratio: 1 / 1; }
 
 .media-slot img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .media-slot:hover img {
   transform: scale(1.03);
+}
+
+.placeholder-meta[hidden] {
+  display: none;
 }
 
 .placeholder-meta {
