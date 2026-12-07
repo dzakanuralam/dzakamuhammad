@@ -150,7 +150,13 @@
       <div class="media-slot ${ratioClass}" data-slot-container="${escapeHtml(slot.id)}">
         ${
           resolvedSrc
-            ? `<img src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(slot.purpose || slot.label)}" loading="lazy" />`
+            ? `<img src="${escapeHtml(resolvedSrc)}" alt="${escapeHtml(slot.purpose || slot.label)}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />
+               <div class="placeholder-meta" hidden>
+                 <span class="placeholder-tag">${escapeHtml(slot.label)}</span>
+                 <span class="placeholder-specs">${escapeHtml(slot.format)} · ${escapeHtml(slot.resolution)}</span>
+                 <code class="placeholder-file">${escapeHtml(slot.filename)}</code>
+                 <span class="placeholder-specs">${escapeHtml(slot.purpose)}</span>
+               </div>`
             : `<div class="placeholder-meta">
                  <span class="placeholder-tag">${escapeHtml(slot.label)}</span>
                  <span class="placeholder-specs">${escapeHtml(slot.format)} · ${escapeHtml(slot.resolution)}</span>
@@ -501,7 +507,12 @@
 
     targets.forEach((el) => {
       if (!el.classList.contains("is-visible")) {
-        state.revealObserver.observe(el);
+        const rect = typeof el.getBoundingClientRect === "function" ? el.getBoundingClientRect() : null;
+        if (rect && rect.top < (window.innerHeight || 900)) {
+          el.classList.add("is-visible");
+        } else {
+          state.revealObserver.observe(el);
+        }
       }
     });
   }
@@ -605,7 +616,8 @@
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       try {
         const res = await fetch(cvPath, { method: "HEAD" });
-        if (res.ok) {
+        const contentType = (res.headers.get("content-type") || "").toLowerCase();
+        if (res.ok && contentType.includes("pdf")) {
           const link = document.createElement("a");
           link.href = cvPath;
           link.download = "Dzaka-Muhammad-CV.pdf";

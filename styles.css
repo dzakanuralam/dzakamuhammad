@@ -185,7 +185,7 @@ code {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
 }
 
 .nav-links a {
@@ -1653,7 +1653,7 @@ body.studio-active .hero-portrait-slot:hover .slot-upload-trigger {
    Responsive & Accessibility
    ========================================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .nav-links,
   .btn-text-action {
     display: none;
@@ -1664,6 +1664,9 @@ body.studio-active .hero-portrait-slot:hover .slot-upload-trigger {
     align-items: center;
     justify-content: center;
   }
+}
+
+@media (max-width: 1024px) {
 
   .hero-grid,
   .about-top-grid,
@@ -1685,7 +1688,7 @@ body.studio-active .hero-portrait-slot:hover .slot-upload-trigger {
   }
 
   .hero-vertical-label {
-    right: -12px;
+    display: none;
   }
 }
 
