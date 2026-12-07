@@ -234,23 +234,6 @@ code {
   color: var(--red);
 }
 
-.btn-studio-toggle {
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  padding: 6px 10px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.btn-studio-toggle[aria-pressed="true"] {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--white);
-}
-
 .mobile-menu-btn {
   display: none;
   background: transparent;
@@ -279,30 +262,6 @@ code {
   text-transform: uppercase;
   letter-spacing: 0.09em;
   padding: 4px 0;
-}
-
-.studio-bar {
-  background: var(--obsidian);
-  color: var(--white);
-  padding: 10px 0;
-  font-size: 0.82rem;
-}
-
-.studio-bar[hidden] {
-  display: none;
-}
-
-.studio-bar code {
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--champagne);
-}
-
-.studio-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
 }
 
 /* ==========================================================================
@@ -757,28 +716,6 @@ code {
 .placeholder-file {
   font-size: 0.72rem;
   opacity: 0.85;
-}
-
-.slot-upload-trigger {
-  position: absolute;
-  inset: 0;
-  background: rgba(23, 23, 23, 0.76);
-  color: var(--white);
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-
-body.studio-active .media-slot:hover .slot-upload-trigger,
-body.studio-active .hero-portrait-slot:hover .slot-upload-trigger {
-  display: flex;
 }
 
 /* ==========================================================================
@@ -1751,10 +1688,8 @@ body.studio-active .hero-portrait-slot:hover .slot-upload-trigger {
 
 @media print {
   .navbar,
-  .studio-bar,
   .scroll-progress-track,
   .kinetic-ticker-wrap,
-  .slot-upload-trigger,
   .filter-tabs,
   .pathway-switcher,
   .inquiry-form-panel,

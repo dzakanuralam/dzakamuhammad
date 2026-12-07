@@ -8,13 +8,8 @@
 (function () {
   "use strict";
 
-  const DB_NAME = "dzaka_editorial_media_v1";
-  const DB_STORE = "slots";
-
   const state = {
     data: window.PORTFOLIO_DATA,
-    mediaOverrides: {},
-    studioMode: false,
     projectFilter: "all",
     activeInquiryPath: "speaking",
     revealObserver: null
@@ -42,109 +37,12 @@
   }
 
   /* ========================================================================
-     IndexedDB Media Storage for Studio Image Previews
-     ======================================================================== */
-
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) {
-        reject(new Error("IndexedDB unavailable"));
-        return;
-      }
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if (!db.objectStoreNames.contains(DB_STORE)) {
-          db.createObjectStore(DB_STORE, { keyPath: "slotId" });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function loadMediaOverrides() {
-    try {
-      const db = await openDB();
-      const items = await new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readonly");
-        const req = tx.objectStore(DB_STORE).getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
-      });
-      state.mediaOverrides = {};
-      items.forEach((item) => {
-        state.mediaOverrides[item.slotId] = item.src;
-      });
-    } catch {
-      state.mediaOverrides = {};
-    }
-  }
-
-  async function saveMediaOverride(slotId, src) {
-    const db = await openDB();
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(DB_STORE, "readwrite");
-      tx.objectStore(DB_STORE).put({ slotId, src });
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-    state.mediaOverrides[slotId] = src;
-  }
-
-  async function clearMediaOverrides() {
-    try {
-      const db = await openDB();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).clear();
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-      state.mediaOverrides = {};
-    } catch {
-      state.mediaOverrides = {};
-    }
-  }
-
-  function processImageFile(file, maxSize = 1600, quality = 0.86) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          let { width, height } = img;
-          if (width > maxSize || height > maxSize) {
-            const ratio = Math.min(maxSize / width, maxSize / height);
-            width = Math.round(width * ratio);
-            height = Math.round(height * ratio);
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-          const preserveAlpha = file.type === "image/png" || file.type === "image/webp";
-          resolve(
-            preserveAlpha
-              ? canvas.toDataURL("image/png")
-              : canvas.toDataURL("image/jpeg", quality)
-          );
-        };
-        img.onerror = () => reject(new Error("Invalid image"));
-        img.src = reader.result;
-      };
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(file);
-    });
-  }
-
-  /* ========================================================================
      Placeholder & Media Renderer
      ======================================================================== */
 
   function renderMediaSlot(slot, ratioClass = "ratio-16-9") {
     if (!slot) return "";
-    const resolvedSrc = state.mediaOverrides[slot.id] || slot.src;
+    const resolvedSrc = slot.src;
 
     return `
       <div class="media-slot ${ratioClass}" data-slot-container="${escapeHtml(slot.id)}">
@@ -164,11 +62,6 @@
                  <span class="placeholder-specs">${escapeHtml(slot.purpose)}</span>
                </div>`
         }
-        <label class="slot-upload-trigger">
-          <span>Upload Photo Preview</span>
-          <small style="opacity:0.78;">${escapeHtml(slot.format)}</small>
-          <input type="file" accept="image/*" hidden data-upload-slot="${escapeHtml(slot.id)}" />
-        </label>
       </div>
     `;
   }
@@ -189,7 +82,7 @@
     document.getElementById("hero-availability-label").textContent = profile.availabilityLabel;
 
     const heroSlot = imageSlots.heroPortrait;
-    const heroSrc = state.mediaOverrides[heroSlot.id] || heroSlot.src;
+    const heroSrc = heroSlot.src;
     const heroIsCutout =
       typeof heroSrc === "string" &&
       (heroSrc.toLowerCase().endsWith(".png") || heroSrc.startsWith("data:image/png"));
@@ -208,11 +101,6 @@
                </div>
              </div>`
       }
-      <label class="slot-upload-trigger">
-        <span>Upload Hero Portrait</span>
-        <small style="opacity:0.78;">4:5 Portrait or Transparent PNG</small>
-        <input type="file" accept="image/*" hidden data-upload-slot="${escapeHtml(heroSlot.id)}" />
-      </label>
     `;
   }
 
@@ -672,42 +560,6 @@
       });
     });
 
-    // Studio Mode toggle
-    const studioBtn = document.getElementById("toggle-studio-btn");
-    const studioBar = document.getElementById("studio-bar");
-    studioBtn.addEventListener("click", () => {
-      state.studioMode = !state.studioMode;
-      studioBtn.setAttribute("aria-pressed", String(state.studioMode));
-      studioBar.hidden = !state.studioMode;
-      document.body.classList.toggle("studio-active", state.studioMode);
-      showToast(
-        state.studioMode
-          ? "Studio Mode active — hover over any image placeholder to preview a photo."
-          : "Studio Mode hidden."
-      );
-    });
-
-    document.getElementById("reset-media-btn").addEventListener("click", async () => {
-      await clearMediaOverrides();
-      renderAll();
-      showToast("Reset uploaded photo previews.");
-    });
-
-    // Delegated image upload for any placeholder slot
-    document.addEventListener("change", async (e) => {
-      const input = e.target.closest("[data-upload-slot]");
-      if (!input || !input.files?.length) return;
-      const slotId = input.getAttribute("data-upload-slot");
-      try {
-        const dataUrl = await processImageFile(input.files[0]);
-        await saveMediaOverride(slotId, dataUrl);
-        renderAll();
-        showToast("Preview photo updated!");
-      } catch {
-        showToast("Could not load selected image.");
-      }
-    });
-
     // Project filters
     document.getElementById("project-filters").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-tab");
@@ -820,8 +672,7 @@
     });
   }
 
-  async function init() {
-    await loadMediaOverrides();
+  function init() {
     setupListeners();
     renderAll();
     setupScrollMobility();

@@ -49,7 +49,7 @@ window.PORTFOLIO_DATA = {
     },
     aboutCampus: {
       id: "about-campus",
-      src: "",
+      src: "public/images/profile/dzaka-campus.jpg",
       label: "[UPLOAD UNIVERSITY / CAMPUS PHOTO]",
       format: "4:3 or 3:2 Landscape",
       resolution: "1200 × 900 px",
@@ -58,7 +58,7 @@ window.PORTFOLIO_DATA = {
     },
     aboutEvent: {
       id: "about-event",
-      src: "",
+      src: "public/images/profile/dzaka-event.jpg",
       label: "[UPLOAD PROFESSIONAL EVENT PHOTO]",
       format: "4:3 or 3:2 Landscape",
       resolution: "1200 × 900 px",
@@ -176,7 +176,7 @@ window.PORTFOLIO_DATA = {
         "Contributing to batch coordination, student communication, and organizational development.",
       imageSlot: {
         id: "exp-org-img",
-        src: "",
+        src: "public/images/experience/presuniv-organization.jpg",
         label: "[UPLOAD UNIVERSITY ORGANIZATION PHOTO]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
@@ -369,7 +369,7 @@ window.PORTFOLIO_DATA = {
     imageSlots: [
       {
         id: "spk-main-photo",
-        src: "",
+        src: "public/images/speaking/dzaka-speaking-event.jpg",
         label: "[UPLOAD MAIN SPEAKER PHOTO — LANDSCAPE]",
         format: "16:9 Landscape",
         resolution: "1920 × 1080 px",
@@ -378,7 +378,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "spk-stage-photo",
-        src: "",
+        src: "public/images/speaking/dzaka-stage-presenting.jpg",
         label: "[UPLOAD PHOTO WHILE PRESENTING ON STAGE]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
@@ -387,7 +387,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "spk-moderator-photo",
-        src: "",
+        src: "public/images/speaking/dzaka-moderator-panel.jpg",
         label: "[UPLOAD MODERATOR / PANEL DISCUSSION PHOTO]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
@@ -405,7 +405,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "spk-audience-photo",
-        src: "",
+        src: "public/images/speaking/dzaka-audience-event.jpg",
         label: "[UPLOAD AUDIENCE OR EVENT PHOTO]",
         format: "16:9 Landscape",
         resolution: "1600 × 900 px",
@@ -474,7 +474,7 @@ window.PORTFOLIO_DATA = {
     imageSlots: [
       {
         id: "rec-abnon-img",
-        src: "",
+        src: "public/images/leadership/abang-none-2026.jpg",
         label: "[UPLOAD ABANG NONE PHOTO]",
         format: "4:3 Landscape",
         resolution: "1200 × 900 px",
@@ -483,16 +483,16 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "rec-org-img",
-        src: "",
+        src: "public/images/leadership/pufa-leadership.jpg",
         label: "[UPLOAD LEADERSHIP / ORGANIZATION PHOTO]",
         format: "4:3 Landscape",
         resolution: "1200 × 900 px",
         filename: "public/images/leadership/pufa-leadership.jpg",
-        purpose: "PUFA or Business Administration cohort leadership moment."
+        purpose: "Stage, theater, or organization leadership moment."
       },
       {
         id: "rec-bball-img",
-        src: "",
+        src: "public/images/recognition/basketball-competition.jpg",
         label: "[UPLOAD BASKETBALL PHOTO]",
         format: "4:3 Landscape",
         resolution: "1200 × 900 px",
@@ -501,7 +501,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "rec-award-img",
-        src: "",
+        src: "public/images/recognition/award-certificate.jpg",
         label: "[UPLOAD AWARD OR CERTIFICATE PHOTO]",
         format: "4:3 Landscape",
         resolution: "1200 × 900 px",
@@ -527,7 +527,7 @@ window.PORTFOLIO_DATA = {
     frames: [
       {
         id: "talent-01",
-        src: "",
+        src: "public/images/talent/talent-01.jpg",
         shape: "frame-tall",
         ratioClass: "ratio-4-5",
         label: "[FRAME 01 · EDITORIAL HERO LOOK]",
@@ -538,80 +538,80 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "talent-02",
-        src: "",
+        src: "public/images/talent/talent-02.jpg",
         shape: "frame-offset-sm",
         ratioClass: "ratio-1-1",
         label: "[FRAME 02 · COMMERCIAL VIDEO / CAMPAIGN]",
         format: "1:1 Square",
         resolution: "1200 × 1200 px",
         filename: "public/images/talent/talent-02.jpg",
-        purpose: "Still frame from commercial video shoot or brand campaign."
+        purpose: "Dramatic studio profile look."
       },
       {
         id: "talent-03",
-        src: "",
+        src: "public/images/talent/talent-03.jpg",
         shape: "frame-square-red",
         ratioClass: "ratio-3-4",
         label: "[FRAME 03 · CLOSE-UP / PORTRAIT LOOK]",
         format: "3:4 Vertical",
         resolution: "1000 × 1333 px",
         filename: "public/images/talent/talent-03.jpg",
-        purpose: "Close-up commercial or grooming/product look."
+        purpose: "Smart-casual editorial look."
       },
       {
         id: "talent-04",
-        src: "",
+        src: "public/images/talent/talent-04.jpg",
         shape: "frame-offset-xs",
         ratioClass: "ratio-1-1",
         label: "[FRAME 04 · RUNWAY / FULL-BODY STANCE]",
         format: "1:1 Square",
         resolution: "1200 × 1200 px",
         filename: "public/images/talent/talent-04.jpg",
-        purpose: "Full-body apparel, footwear, or athletic look."
+        purpose: "Outerwear commercial pose."
       },
       {
         id: "talent-05",
-        src: "",
+        src: "public/images/talent/talent-05.jpg",
         shape: "frame-lift-sm",
         ratioClass: "ratio-1-1",
         label: "[FRAME 05 · ON-SET / BEHIND THE SCENES]",
         format: "1:1 Square",
         resolution: "1200 × 1200 px",
         filename: "public/images/talent/talent-05.jpg",
-        purpose: "Behind-the-scenes studio or video production moment."
+        purpose: "Studio commercial portrait."
       },
       {
         id: "talent-06",
-        src: "",
+        src: "public/images/talent/talent-06.jpg",
         shape: "frame-offset-xs",
         ratioClass: "ratio-4-5",
         label: "[FRAME 06 · BRAND STORYTELLING / REEL]",
         format: "4:5 Vertical",
         resolution: "1200 × 1500 px",
         filename: "public/images/talent/talent-06.jpg",
-        purpose: "On-camera video talent or commercial reel frame."
+        purpose: "Full-body seated editorial lookbook."
       },
       {
         id: "talent-07",
-        src: "",
+        src: "public/images/talent/talent-07.jpg",
         shape: "frame-square-accent",
         ratioClass: "ratio-1-1",
         label: "[FRAME 07 · THEATER / EXPRESSIVE POSE]",
         format: "1:1 Square",
         resolution: "1200 × 1200 px",
         filename: "public/images/talent/talent-07.jpg",
-        purpose: "Expressive theatrical, dramatic, or lifestyle pose."
+        purpose: "Brown suede editorial look."
       },
       {
         id: "talent-08",
-        src: "",
+        src: "public/images/talent/talent-08.jpg",
         shape: "frame-lift-xs",
         ratioClass: "ratio-3-4",
         label: "[FRAME 08 · SIGNATURE LOOKBOOK]",
         format: "3:4 Vertical",
         resolution: "1000 × 1333 px",
         filename: "public/images/talent/talent-08.jpg",
-        purpose: "Signature closing visual for modeling or commercial portfolio."
+        purpose: "Cultural stage & commercial presence."
       }
     ]
   },
